@@ -59,6 +59,7 @@ img{display:block;-webkit-user-drag:none;user-select:none}
 .play:active .n,.play:focus-visible .n{opacity:0}
 @media (hover:hover){.play:hover .h{opacity:1}.play:hover .n{opacity:0}}
 .team{color:var(--mute);margin-top:4em}.team span{display:block}
+.team .pc{margin-top:.9em}
 .gimg{flex:none}
 #gal.playing .grp{opacity:0;filter:blur(20px);pointer-events:none}
 .fly{position:fixed;z-index:4;transform-origin:0 0;will-change:transform;transition:filter .4s,opacity .4s}
@@ -141,6 +142,10 @@ const LB="Les Benjamins reSEARCH",LBC=["Bünyamin Aydın","Gökçe Gürpınar","
 const d=(dir,names)=>names.split(" ").map(n=>"images/"+dir+"/"+n+".webp");
 
 const PROJECTS=[
+ {title:"Les Benjamins x Apple Workshop",role:"Workshop Lead and Designer",ctx:"Les Benjamins",year:"2026",cover:[1080,1440],credits:["Les Benjamins","Apple","Ilgın Nehir Günay"],photo:"Photos by Yiğit Şişmanoğlu",
+  media:d("lb-x-apple-workshop","lb-x-apple-workshop01 lb-x-apple-workshop02 lb-x-apple-workshop03 lb-x-apple-workshop04 lb-x-apple-workshop05 lb-x-apple-workshop06 lb-x-apple-workshop07 lb-x-apple-workshop08 lb-x-apple-workshop09 lb-x-apple-workshop10")},
+ {title:"Les Benjamins x BaBa ZuLa Workshop",role:"Workshop Lead and Designer",ctx:"Les Benjamins",year:"2026",cover:[1080,1440],credits:["Les Benjamins","BaBa ZuLa","Ilgın Nehir Günay"],photo:"Photos by Yiğit Şişmanoğlu",
+  media:d("lb-x-baba-zula-workshop","lb-x-baba-zula-workshop01 lb-x-baba-zula-workshop02 lb-x-baba-zula-workshop03 lb-x-baba-zula-workshop04 lb-x-baba-zula-workshop05 lb-x-baba-zula-workshop06 lb-x-baba-zula-workshop07 lb-x-baba-zula-workshop08 lb-x-baba-zula-workshop09 lb-x-baba-zula-workshop10 lb-x-baba-zula-workshop11")},
  {title:"Shelving System",role:"Industrial Designer",ctx:"OhmSole",year:"2026",cover:[1080,1920],credits:["Ayla Zhao","Mert Türkeli","Ilgın Nehir Günay"],
   media:d("ohmsole-store","ohmsole-cashier-background01 ohmsole-cashier-background02 ohmsole-cashier-background03 ohmsole-cashier-background04 ohmsole-cashier-background05")},
  {title:"Fashion & Sneaker Store",role:"Project Architect and Site Manager",ctx:"OhmSole",year:"2025",cover:[1197,1920],k:1,credits:["Ayla Zhao","Mert Türkeli","Ilgın Nehir Günay"],
@@ -210,8 +215,9 @@ PROJECTS.forEach((p,i)=>{
   const lines=[p.role,p.ctx,p.loc].filter(Boolean).concat(p.year);
   pg.querySelector(".sub").innerHTML=lines.map(()=>"<span></span>").join("");
   [...pg.querySelectorAll(".sub span")].forEach((s,k)=>{s.textContent=lines[k];if(k===lines.length-1)s.className="dt"});
-  pg.querySelector(".team").innerHTML=p.credits.map(()=>"<span></span>").join("");
-  [...pg.querySelectorAll(".team span")].forEach((s,k)=>s.textContent=p.credits[k]);
+  const cr=p.credits.concat(p.photo?[p.photo]:[]);
+  pg.querySelector(".team").innerHTML=cr.map(()=>"<span></span>").join("");
+  [...pg.querySelectorAll(".team span")].forEach((s,k)=>{s.textContent=cr[k];if(p.photo&&k===cr.length-1)s.className="pc"});
   const g=new Image();g.className="gimg";g.alt=p.title;g.src=src(p.media[0]);g.draggable=false;
   pg.querySelector(".grp").appendChild(g);
   pg.querySelector(".play").onclick=e=>{e.stopPropagation();openViewer()};
